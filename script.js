@@ -124,11 +124,11 @@ function setupDiagnosis() {
     });
 
     // X（Twitter）シェア用リンクを作成
-    const topIslandName = top3[0].island.name;
+    /*const topIslandName = top3[0].island.name;
     const shareText = encodeURIComponent(
       `私におすすめの鹿児島離島は「${topIslandName}」（マッチ度${top3[0].score}%）でした！🏝️\n#鹿児島離島 #かごしま離島ナビ`
     );
-    shareBtn.href = `https://twitter.com/intent/tweet?text=${shareText}`;
+    shareBtn.href = `https://twitter.com/intent/tweet?text=${shareText}`;*/
 
     resultArea.classList.remove("hidden");
     resultArea.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -73,11 +73,23 @@ body {
 }
 
 /* ヒーロー */
-.hero {
+/*.hero {
   background: linear-gradient(135deg, #0077b6 0%, #00b4d8 60%, #90e0ef 100%);
   color: var(--white);
   text-align: center;
   padding: 80px 20px;
+}*/
+
+/* ヒーロー */
+.hero {
+  /* 画像の上に半透明の黒を重ねて白文字を見やすくする */
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+              url("main_image.png");
+  background-size: cover;      /* 枠いっぱいにきれいに広げる */
+  background-position: center; /* 画像の中央を表示する */
+  color: var(--white);
+  text-align: center;
+  padding: 150px 20px;         /* 少し高さを広げると写真が見栄えします */
 }
 
 .hero-sub {
