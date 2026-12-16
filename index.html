@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>かごしま離島ナビ | あなたにぴったりの島を見つけよう</title>
+  <!-- Leaflet（地図ライブラリ）のCSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- 自作のCSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="container header-inner">
+      <h1 class="logo">🏝️ かごしま離島ナビ</h1>
+      <nav class="nav">
+        <a href="#diagnosis">離島診断</a>
+        <a href="#map-section">マップ</a>
+        <a href="#island-list">離島一覧</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-sub">鹿児島には魅力的な有人離島がたくさん！</p>
+      <h2 class="hero-title">次の休日は、<br>あなただけの島へ。</h2>
+      <p class="hero-desc">いくつかの質問に答えるだけで、日程や目的にぴったりの鹿児島離島をご提案します。</p>
+      <a href="#diagnosis" class="btn btn-primary">おすすめ離島を診断する</a>
+    </div>
+  </section>
+
+  <!-- 離島診断セクション -->
+  <section id="diagnosis" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">あなたにおすすめの離島診断</h2>
+      <p class="section-subtitle">3つの質問に答えて、相性の良い島トップ3を見つけよう</p>
+
+      <form id="diagnosis-form" class="diagnosis-card">
+        <!-- 質問1 -->
+        <div class="question-group">
+          <label class="question-label">Q1. 旅行の日程はどれくらい？</label>
+          <div class="options">
+            <label class="option-chip">
+              <input type="radio" name="days" value="daytrip" required>
+              <span>日帰り〜1泊2日</span>
+            </label>
+            <label class="option-chip">
+              <input type="radio" name="days" value="short">
+              <span>2泊3日</span>
+            </label>
+            <label class="option-chip">
+              <input type="radio" name="days" value="long">
+              <span>3泊以上（じっくり）</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 質問2 -->
+        <div class="question-group">
+          <label class="question-label">Q2. 現地での移動手段は？</label>
+          <div class="options">
+            <label class="option-chip">
+              <input type="radio" name="transport" value="car" required>
+              <span>レンタカーOK</span>
+            </label>
+            <label class="option-chip">
+              <input type="radio" name="transport" value="nocar">
+              <span>車なし（バス・徒歩・自転車）</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 質問3 -->
+        <div class="question-group">
+          <label class="question-label">Q3. 一番楽しみたいことは？</label>
+          <div class="options">
+            <label class="option-chip">
+              <input type="radio" name="purpose" value="nature" required>
+              <span>絶景・世界遺産・自然</span>
+            </label>
+            <label class="option-chip">
+              <input type="radio" name="purpose" value="sea">
+              <span>青い海・マリンアクティビティ</span>
+            </label>
+            <label class="option-chip">
+              <input type="radio" name="purpose" value="relax">
+              <span>秘境感・温泉・のんびり</span>
+            </label>
+            <label class="option-chip">
+              <input type="radio" name="purpose" value="culture">
+              <span>グルメ・歴史・宇宙</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">診断結果を見る</button>
+      </form>
+
+      <!-- 診断結果の表示エリア -->
+      <div id="diagnosis-result" class="result-area hidden">
+        <h3 class="result-heading">あなたにおすすめの離島 TOP3</h3>
+        <div id="result-cards" class="card-grid"></div>
+        <div class="share-box">
+          <a id="share-x-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-share">
+            結果をX（Twitter）でシェアする
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 地図セクション -->
+  <section id="map-section" class="section">
+    <div class="container">
+      <h2 class="section-title">鹿児島の離島マップ</h2>
+      <p class="section-subtitle">ピンをクリックすると島の概要が見られます</p>
+      <div id="map" class="map-container"></div>
+    </div>
+  </section>
+
+  <!-- 離島一覧セクション -->
+  <section id="island-list" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">離島一覧から探す</h2>
+
+      <!-- エリア絞り込みボタン -->
+      <div class="filter-buttons" id="area-filters">
+        <button class="filter-btn active" data-area="all">すべて</button>
+        <button class="filter-btn" data-area="薩摩・甑島">薩摩・甑島</button>
+        <button class="filter-btn" data-area="大隅・熊毛">種子島・屋久島</button>
+        <button class="filter-btn" data-area="三島・トカラ">三島・トカラ</button>
+        <button class="filter-btn" data-area="奄美群島">奄美群島</button>
+      </div>
+
+      <!-- 島カード一覧 -->
+      <div id="islands-grid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- 詳細モーダル -->
+  <div id="island-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="閉じる">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 かごしま離島ナビ</p>
+    </div>
+  </footer>
+
+  <!-- LeafletのJS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- 離島データ → プログラム本体の順に読み込む -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

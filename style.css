@@ -1,0 +1,455 @@
+/* 基本設定 */
+:root {
+  --primary: #0077b6;
+  --primary-dark: #005f8a;
+  --accent: #00b4d8;
+  --bg-light: #f4f8fb;
+  --text-main: #222222;
+  --text-sub: #555555;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: var(--text-main);
+  line-height: 1.6;
+  background-color: var(--white);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ヘッダー */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e5eef5;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+/* ヒーロー */
+.hero {
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 60%, #90e0ef 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero-sub {
+  font-size: 0.95rem;
+  font-weight: bold;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 2.4rem;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  opacity: 0.95;
+}
+
+/* ボタン */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, background-color 0.2s;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: #ff9f1c;
+  color: var(--white);
+  box-shadow: 0 4px 10px rgba(255, 159, 28, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: #e68a00;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.btn-share {
+  background-color: #111111;
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+/* セクション共通 */
+.section {
+  padding: 64px 0;
+}
+
+.bg-light {
+  background-color: var(--bg-light);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: var(--primary-dark);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-sub);
+  margin-bottom: 36px;
+  font-size: 0.95rem;
+}
+
+/* 診断フォーム */
+.diagnosis-card {
+  background: var(--white);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.question-group {
+  margin-bottom: 24px;
+}
+
+.question-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.option-chip {
+  cursor: pointer;
+}
+
+.option-chip input {
+  display: none;
+}
+
+.option-chip span {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 2px solid #d0e2ef;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  background: var(--white);
+  transition: all 0.2s;
+}
+
+.option-chip input:checked + span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+  font-weight: bold;
+}
+
+/* 診断結果 */
+.result-area {
+  margin-top: 40px;
+}
+
+.result-heading {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1.4rem;
+  color: var(--primary);
+}
+
+.share-box {
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* 地図 */
+.map-container {
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 1;
+}
+
+/* 絞り込みボタン */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--primary);
+  background: var(--white);
+  color: var(--primary);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* カードグリッド */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.island-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.island-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-thumb {
+  height: 160px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 2.5rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.match-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ff9f1c;
+  color: var(--white);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.card-body {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-area {
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: #e6f3fa;
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* モーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  position: relative;
+  background: var(--white);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius);
+  padding: 28px;
+  z-index: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--text-sub);
+}
+
+.modal-header-img {
+  height: 200px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--white);
+  background-size: cover;
+  background-position: center;
+}
+
+.modal-info-list {
+  margin-top: 16px;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+.modal-info-item {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.modal-info-item strong {
+  display: inline-block;
+  color: var(--primary-dark);
+  margin-right: 8px;
+}
+
+.caution-box {
+  background: #fff8e6;
+  border-left: 4px solid #ff9f1c;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-top: 16px;
+}
+
+/* フッター */
+.footer {
+  background: #023e8a;
+  color: var(--white);
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  .nav a {
+    margin-left: 12px;
+    font-size: 0.85rem;
+  }
+  .diagnosis-card {
+    padding: 20px;
+  }
+}
